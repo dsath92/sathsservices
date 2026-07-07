@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0c0a09;
+  --foreground: #fafaf9;
+  --saffron: #ff6b00;
+  --saffron-light: #ff8c33;
+  --gold: #d4a017;
+  --cream: #fff8f0;
+  --forest: #2d5016;
+  --muted: #a8a29e;
+  --card: #1c1917;
+  --card-border: #292524;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-saffron: var(--saffron);
+  --color-saffron-light: var(--saffron-light);
+  --color-gold: var(--gold);
+  --color-cream: var(--cream);
+  --color-forest: var(--forest);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--saffron) 40%, transparent);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--saffron) 0%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-glow {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% -10%,
+    color-mix(in srgb, var(--saffron) 18%, transparent),
+    transparent
+  );
+}
+
+.card-hover {
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.card-hover:hover {
+  border-color: color-mix(in srgb, var(--saffron) 50%, var(--card-border));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--saffron) 8%, transparent);
+}
+
+.tech-tag {
+  background: color-mix(in srgb, var(--saffron) 10%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--saffron) 25%, var(--card-border));
+  color: var(--cream);
+}
